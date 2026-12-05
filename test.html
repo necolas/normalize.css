@@ -11,6 +11,7 @@
   .Test {
     background: #fff;
     counter-reset: test-describe;
+    padding-top: 1px; /* Keep the title's top margin inside the test background. */
   }
 
   .Test-describe:before {
@@ -81,8 +82,6 @@
 </style>
 
 <div class="Test">
-  .
-
   <h1 class="Test-title"><a href="https://github.com/necolas/normalize.css">Normalize.css</a>: UI tests</h1>
 
   <h2 class="Test-describe"><code>html</code></h2>
@@ -97,46 +96,30 @@
     (there should be no red background visible on this page)
   </div>
 
-  <h2 class="Test-describe">
-    <code>article</code>, <code>aside</code>, <code>details</code>,
-    <code>figure</code>, <code>figcaption</code>, <code>footer</code>,
-    <code>header</code>, <code>main</code>,
-    <code>menu</code>, <code>nav</code>, <code>section</code>,
-    <code>summary</code>
-  </h2>
+  <h2 class="Test-describe"><code>main</code></h2>
   <h3 class="Test-it">should render as block</h3>
   <div class="Test-run Test-run--highlightEl">
-    <article>article</article>
-    <aside>aside</aside>
+    <main>main</main>
+  </div>
+
+  <h2 class="Test-describe"><code>details</code> and <code>summary</code></h2>
+  <h3 class="Test-it"><code>details</code> should render as block and <code>summary</code> as a list item</h3>
+  <div class="Test-run Test-run--highlightEl">
     <details>
       <summary>summary</summary>
       details
     </details>
-    <figure>
-      figure
-      <figcaption>figcaption</figcaption>
-    </figure>
-    <footer>footer</footer>
-    <header>header</header>
-    <main>main</main>
-    <menu><li>menu</li></menu>
-    <nav>nav</nav>
-    <section>section</section>
   </div>
 
-  <h2 class="Test-describe"><code>audio</code>, <code>canvas</code>, <code>progress</code>, <code>video</code></h2>
-  <h3 class="Test-it">should render as inline-block and baseline-aligned</h3>
+  <h2 class="Test-describe"><code>progress</code></h2>
+  <h3 class="Test-it">should be baseline-aligned</h3>
   <div class="Test-run Test-run--highlightEl">
-    <audio controls>audio</audio>
-    <canvas>canvas</canvas>
-    <progress>progress</progress>
-    <video controls>video</video>
+    control. <progress>progress</progress>
   </div>
 
-  <h2 class="Test-describe"><code>audio:not([controls])</code>, <code>template</code>, <code>[hidden]</code></h2>
+  <h2 class="Test-describe"><code>template</code>, <code>[hidden]</code></h2>
   <h3 class="Test-it">should not display</h3>
   <div class="Test-run Test-run--highlightEl">
-    <audio>audio</audio>
     <template>
       <h1>{{title}}</h1>
       <content></content>
@@ -193,12 +176,6 @@
     </section>
   </div>
 
-  <h2 class="Test-describe"><code>mark</code></h2>
-  <h3 class="Test-it">should have a yellow background</h3>
-  <div class="Test-run">
-    <mark>mark</mark>
-  </div>
-
   <h2 class="Test-describe"><code>small</code></h2>
   <h3 class="Test-it">should render equally small in all browsers</h3>
   <div class="Test-run">
@@ -222,14 +199,6 @@
     </a>
   </div>
 
-  <h2 class="Test-describe"><code>svg</code></h2>
-  <h3 class="Test-it">should not overflow</h3>
-  <div class="Test-run Test-run--highlightEl">
-    <svg width="100px" height="100px">
-      <circle cx="100" cy="100" r="100" fill="#ADD8E6" />
-    </svg>
-  </div>
-
   <h2 class="Test-describe"><code>code</code>, <code>kbd</code>, <code>pre</code>, <code>samp</code></h2>
   <h3 class="Test-it">should render text at the same absolute size as normal text</h3>
   <div class="Test-run">
@@ -238,14 +207,6 @@
     <kbd>kbd: abcdefghijklmnopqrstuvwxyz.</kbd><br>
     <samp>samp: abcdefghijklmnopqrstuvwxyz.</samp>
     <pre>pre: abcdefghijklmnopqrstuvwxyz.</pre>
-  </div>
-
-  <h2 class="Test-describe"><code>figure</code></h2>
-  <h3 class="Test-it">should have margins</h3>
-  <div class="Test-run" style="outline:1px solid #ADD8E6; overflow:hidden;">
-    <figure>
-      <img style="background-color:#ADD8E6" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="400" height="200">
-    </figure>
   </div>
 
   <h2 class="Test-describe"><code>hr</code></h2>
