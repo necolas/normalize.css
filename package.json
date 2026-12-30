@@ -4,6 +4,9 @@
   "description": "A modern alternative to CSS resets",
   "main": "normalize.css",
   "style": "normalize.css",
+  "scripts": {
+    "test": "node test.js"
+  },
   "files": [
     "LICENSE.md",
     "normalize.css"
